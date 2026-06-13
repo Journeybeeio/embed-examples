@@ -1,0 +1,172 @@
+components/forms/FormsControls.tsx
+  s_cbbbffe662aefc::t_984a81b1234b78 1-10,16-24,27-28,36-47,57-84,86,88-95,106,114-127,130,138-141,143-175
+  s_cbbbffe662aefc::t_2153246ca6e3a5 96-105,107-113
+  s_cbbbffe662aefc::t_c6a3c2841b0188 85,87
+  s_cbbbffe662aefc::t_06191524c42b41 25-26,29-35
+  s_cbbbffe662aefc::t_9ba06d564ee1fa 128-129,131-137,142
+  s_cbbbffe662aefc::t_b40ecb27b41e73 11-15
+  s_cbbbffe662aefc::t_165670672fdd33 48-56
+components/portal/ModeBWarning.tsx
+  s_cbbbffe662aefc::t_b8f67d7266aa09 1-21
+lib/snippets/portalReact.ts
+  s_cbbbffe662aefc::t_bf294e4ef3d888 1-71
+.nvmrc
+  s_cbbbffe662aefc::t_45d94c67e7d71d 1
+components/primitives/Select.tsx
+  s_cbbbffe662aefc::t_92774c49da603a 1-20
+components/playground/PlaygroundLayout.tsx
+  s_cbbbffe662aefc::t_5017aa856c1281 1-18,20-30
+  s_cbbbffe662aefc::t_314b34b8ba3864 19
+components/layout/AppShell.tsx
+  s_cbbbffe662aefc::t_73769d8add92df 1-60
+lib/usePortalEmbed.ts
+  s_cbbbffe662aefc::t_68ce607c52eda9 2-77,83-128
+  s_cbbbffe662aefc::t_635261b02f11dc 1
+  s_cbbbffe662aefc::t_7b1889f5c1cda1 78-82
+lib/snippets/portalVanilla.ts
+  s_cbbbffe662aefc::t_29c5cae04b4602 1-38
+examples/portal-react.tsx
+  s_cbbbffe662aefc::t_d1f3f789d1fc19 1-36
+components/forms/StyleControls.tsx
+  s_cbbbffe662aefc::t_0232af1cd79dc1 3-76,78-276
+  s_cbbbffe662aefc::t_c45b90ec1475c4 1-2
+  s_cbbbffe662aefc::t_25a8df0b935879 77
+pages/_document.tsx
+  s_cbbbffe662aefc::t_c9a8ff35ba4d8c 5
+components/portal/PortalPreview.tsx
+  s_cbbbffe662aefc::t_68773778b84daf 1-37
+examples/portal-vanilla.html
+  s_cbbbffe662aefc::t_6925650364008a 1-35
+components/layout/PageHeader.tsx
+  s_cbbbffe662aefc::t_cf5491cdf91e77 1-19
+lib/customizationSchema.ts
+  s_cbbbffe662aefc::t_215db44177b7b6 1-151
+components/primitives/CodeBlock.tsx
+  s_cbbbffe662aefc::t_be41eb552087d2 1-23
+components/primitives/Card.tsx
+  s_cbbbffe662aefc::t_f98a64381bb980 1-49
+components/primitives/Badge.tsx
+  s_cbbbffe662aefc::t_3fd7e841af2463 1-27
+pages/api/portal-embed-token.ts
+  s_cbbbffe662aefc::t_d56270f02b8c66 1-73
+lib/useFormsScript.ts
+  s_cbbbffe662aefc::t_83bfe23caa6994 15-19
+  s_cbbbffe662aefc::t_0720325380e7c8 1-14,20-32,39,41-72
+  s_cbbbffe662aefc::t_4580b609fbe8a0 33-38,40
+components/primitives/Tabs.tsx
+  s_cbbbffe662aefc::t_725793ed38e290 1-44
+components/primitives/CopyButton.tsx
+  s_cbbbffe662aefc::t_5b9b3d83eee7dc 1-36
+components/forms/FormsSnippet.tsx
+  s_cbbbffe662aefc::t_0697dc279a57d9 1-34
+tailwind.config.ts
+  s_cbbbffe662aefc::t_157a9b0318c2db 7,11-14,16-36
+package.json
+  s_cbbbffe662aefc::t_4f7e0264916566 22
+  s_cbbbffe662aefc::t_d6ffcd0d8cd6a8 2-3,5-9,14-15,18-21,24-26,29,34,37
+  s_cbbbffe662aefc::t_13d29457e8c39f 35
+lib/snippets/formsReact.ts
+  s_cbbbffe662aefc::t_24ae13dbe26685 1,3-5,7-62
+  s_cbbbffe662aefc::t_09d3712307cf05 2,6
+components/primitives/JsonEditor.tsx
+  s_cbbbffe662aefc::t_038dd5d44f87c8 1-33
+components/playground/PreviewFrame.tsx
+  s_cbbbffe662aefc::t_3c56172b8a10ec 23-24
+  s_cbbbffe662aefc::t_04ca1fe74c2af7 30
+  s_cbbbffe662aefc::t_9a291493c5f0f8 1-22,25-29,31-46,51-58
+  s_cbbbffe662aefc::t_ae73d65b870df9 47-50
+.gitignore
+  s_cbbbffe662aefc::t_4a2bf96bcdcd6f 32,34-37
+lib/useFormEmbed.ts
+  s_cbbbffe662aefc::t_3372d2b5df6405 1-3,5-37,39-52,61,73-85
+  s_cbbbffe662aefc::t_c639c5080cebe4 53-60,62
+  s_cbbbffe662aefc::t_7f47b8d9e0a049 63-72
+  s_cbbbffe662aefc::t_a8ea2dbe2394a1 4
+  s_cbbbffe662aefc::t_40721f0f2e6f2a 38
+components/primitives/Field.tsx
+  s_cbbbffe662aefc::t_da8ea2c49b3766 1-31
+components/primitives/Toggle.tsx
+  s_cbbbffe662aefc::t_353789f7599bd8 1-30
+components/playground/EventLog.tsx
+  s_cbbbffe662aefc::t_0376c4a76d725a 1-81
+lib/format.ts
+  s_cbbbffe662aefc::t_143e6ddd96126d 32-43
+  s_cbbbffe662aefc::t_b99e7e026aadb2 1-31,44-47
+pages/index.tsx
+  s_cbbbffe662aefc::t_4a6beee1b4b1de 2-25,27,29,32-64
+components/forms/FormsPreview.tsx
+  s_cbbbffe662aefc::t_f05dabbd50f456 81
+  s_cbbbffe662aefc::t_d9f2cd9c59c9b1 1-31,33-42,50-79,82-117
+  s_cbbbffe662aefc::t_ea00dc632a8d51 32,46-47,49
+  s_cbbbffe662aefc::t_91f008b01ee64e 43-45,48
+  s_cbbbffe662aefc::t_d745565b20e3d6 80
+lib/useEventLog.ts
+  s_cbbbffe662aefc::t_7ad020fdaefc5e 1-27
+components/primitives/KeyValueEditor.tsx
+  s_cbbbffe662aefc::t_3aa8b7914bc74d 1-53
+.env.example
+  s_cbbbffe662aefc::t_b56e4316fc7937 1-11,22-30
+  s_cbbbffe662aefc::t_ec0bb21637705a 12-21
+examples/backend-mint-token.ts
+  s_cbbbffe662aefc::t_d3b639d7b6cb0a 1-49
+components/portal/PortalControls.tsx
+  s_cbbbffe662aefc::t_786b973b34af08 1-173
+lib/snippets/formsHtml.ts
+  s_cbbbffe662aefc::t_23ea174b6e109a 2,6
+  s_cbbbffe662aefc::t_75871ef1fb0175 1,3-5,7-33
+styles/globals.css
+  s_cbbbffe662aefc::t_c80bb570598dca 4-44
+components/portal/PortalSnippet.tsx
+  s_cbbbffe662aefc::t_542ba21050138d 1-37
+lib/types.ts
+  s_cbbbffe662aefc::t_e7d7d69daf75d4 1-11,13-50
+  s_cbbbffe662aefc::t_c7f732a124e93e 12
+.eslintrc.json
+  s_cbbbffe662aefc::t_4d459405d5260e 1-4
+lib/env.ts
+  s_cbbbffe662aefc::t_0ebb0dd6d71396 1-10
+  s_cbbbffe662aefc::t_34df369e70799e 11-20
+components/primitives/Callout.tsx
+  s_cbbbffe662aefc::t_c738a400140e5e 1-46
+README.md
+  s_cbbbffe662aefc::t_857ad91b3581ae 153,155-157,159-160,162,165,167-182,184-185,188-191,193-197
+  s_cbbbffe662aefc::t_7dd0f9b2a11f32 1,3-4,6-11,13-152,154,158,161,163-164,166,183,186-187,192,198-237
+lib/snippets/portalBackend.ts
+  s_cbbbffe662aefc::t_6dfb447e0ff5a9 1-47
+pages/forms.tsx
+  s_cbbbffe662aefc::t_26edbd30346dd7 26-27,33
+  s_cbbbffe662aefc::t_6f852bbfc4c745 1-19,22-25,28-32,34-79
+  s_cbbbffe662aefc::t_2712e870774dca 20-21
+components/primitives/Button.tsx
+  s_cbbbffe662aefc::t_2141835bcc3de8 1-38
+pages/portal.tsx
+  s_cbbbffe662aefc::t_2e8e56c6bd15be 12,18
+  s_cbbbffe662aefc::t_88c987916af4e2 1-11,13-17,19-101
+examples/forms-react.tsx
+  s_cbbbffe662aefc::t_2dd43d249c4c94 1-27,29-50
+  s_cbbbffe662aefc::t_5780ed5b40198a 28
+examples/forms-vanilla.html
+  s_cbbbffe662aefc::t_4051fc8e93e53f 1-32
+pages/examples.tsx
+  s_cbbbffe662aefc::t_68c174e6f459ce 1-62
+tsconfig.json
+  s_cbbbffe662aefc::t_9927ff097acad5 20-21
+components/primitives/TextInput.tsx
+  s_cbbbffe662aefc::t_dcd4222c4f4cb0 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "6f896a1bf59262d37214ae6cdef89d57bc1d9cae",
+  "prompts": {},
+  "sessions": {
+    "s_cbbbffe662aefc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "017c2c38-89e6-4c29-ac6e-e7118d60013b",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Haydn Martin <haydnmartin@gmx.com>"
+    }
+  }
+}
