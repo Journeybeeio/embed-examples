@@ -1,0 +1,89 @@
+lib/usePortalEmbed.ts
+  s_cbbbffe662aefc::t_1a36d43794cf2f 49
+  s_cbbbffe662aefc::t_d3490521d856b5 31
+  s_cbbbffe662aefc::t_195095007d6170 50-65,68-72
+  s_cbbbffe662aefc::t_dcbed6cd498ae1 86
+  s_cbbbffe662aefc::t_367f36a7701021 122
+package.json
+  s_cbbbffe662aefc::t_80d023f4f5038d 12
+lib/types.ts
+  s_cbbbffe662aefc::t_670a111d8330c7 25-26
+  s_cbbbffe662aefc::t_fae1809d08184f 28,30
+lib/snippets/portalBackend.ts
+  s_cbbbffe662aefc::t_4f8282e45a216a 21
+  s_cbbbffe662aefc::t_4d09a85406d760 32
+  s_cbbbffe662aefc::t_4d20afd1889b0d 4
+  s_cbbbffe662aefc::t_26e1292894d4df 34
+components/portal/PortalControls.tsx
+  s_cbbbffe662aefc::t_1eea65300dc1b3 27,65,67-89,120
+  s_cbbbffe662aefc::t_82711488b5b800 31,33,37,43-51
+examples/backend-mint-token.ts
+  s_cbbbffe662aefc::t_65ac1e03e0231f 28,30
+  s_cbbbffe662aefc::t_3e3b3bcab44034 17-18
+  s_cbbbffe662aefc::t_cef184847e0e1a 1
+README.md
+  s_cbbbffe662aefc::t_6650257dd13db7 100-102,108
+  s_cbbbffe662aefc::t_602806b67c19c2 225
+  s_cbbbffe662aefc::t_1d40405c62a7c1 47-49
+  s_cbbbffe662aefc::t_29f519f5204e69 199-201
+  s_cbbbffe662aefc::t_1f91d00675572a 217
+  s_cbbbffe662aefc::t_d4971844899f9b 54-56
+  s_cbbbffe662aefc::t_e466e8f0ed24f7 135-140,142-147
+  s_cbbbffe662aefc::t_dc04e5df42f332 141
+  s_cbbbffe662aefc::t_1bd9e73c80ccfe 31
+  s_cbbbffe662aefc::t_d29222f15b00fb 115-117,119,122-126
+  s_cbbbffe662aefc::t_a6ed6d9e7c7db0 175,177-183,186-187,190-191,194-198,210-216,218
+  s_cbbbffe662aefc::t_ac8a3402810790 50
+  s_cbbbffe662aefc::t_5f7fb68b2dc194 203-205
+  s_cbbbffe662aefc::t_53f03c50732fc7 10-11
+  s_cbbbffe662aefc::t_248a5f099140f4 112,118,128-133
+  s_cbbbffe662aefc::t_d9025e5d2f172f 206-208
+  s_cbbbffe662aefc::t_b8c05dda4eef31 120-121
+  s_cbbbffe662aefc::t_fdd9c16c281c50 105-106
+components/portal/PortalSnippet.tsx
+  s_cbbbffe662aefc::t_35c12231fb0824 16
+pages/index.tsx
+  s_cbbbffe662aefc::t_21da85b9f91e1d 20
+pages/portal.tsx
+  s_cbbbffe662aefc::t_4ebe4f9e71bf28 76
+  s_cbbbffe662aefc::t_c792ff7850b502 19
+  s_cbbbffe662aefc::t_3cc310ef5fa9bf 53
+pages/api/portal-embed-token.ts
+  s_cbbbffe662aefc::t_3071eff68b8e23 9
+  s_cbbbffe662aefc::t_4334d9ad159e53 25,27,40-42,48,50,57,59
+  s_cbbbffe662aefc::t_cec59df22c0629 36,49,51
+lib/snippets/portalReact.ts
+  s_cbbbffe662aefc::t_292bc4c7507c4e 29-30
+  s_cbbbffe662aefc::t_568f438b6a13ab 4
+  s_cbbbffe662aefc::t_86c2670c32c35a 11,14-15
+examples/portal-react.tsx
+  s_cbbbffe662aefc::t_dc3e1089c2d586 1
+  s_cbbbffe662aefc::t_6cb0edac003b0a 2-3,13-31,34
+examples/portal-vanilla.html
+  s_cbbbffe662aefc::t_6d0cd89fe5cec7 29-30
+  s_cbbbffe662aefc::t_4200c727359289 3
+  s_cbbbffe662aefc::t_18482f6588ba89 7,22-26,32
+lib/snippets/portalVanilla.ts
+  s_cbbbffe662aefc::t_b23ed876712b6a 33-34
+  s_cbbbffe662aefc::t_17a4e27f9a901e 4,14,27-30,35-36
+.env.example
+  s_cbbbffe662aefc::t_6001a33e138870 24
+  s_cbbbffe662aefc::t_c3fd6f194cc455 30-32
+  s_cbbbffe662aefc::t_a6d273379ac92d 12-15,17,19-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "1b4ce1fdd5bd42a8c449d8a326458d28d94edb58",
+  "prompts": {},
+  "sessions": {
+    "s_cbbbffe662aefc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "017c2c38-89e6-4c29-ac6e-e7118d60013b",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Haydn Martin <haydnmartin@gmx.com>"
+    }
+  }
+}
