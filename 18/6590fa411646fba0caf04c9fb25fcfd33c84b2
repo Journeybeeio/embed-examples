@@ -1,0 +1,22 @@
+package.json
+  s_cbbbffe662aefc::t_dfc6e7e8a89e52 19
+README.md
+  s_cbbbffe662aefc::t_678cea61030d6d 8-11
+  s_cbbbffe662aefc::t_58305922d89123 229,231-233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "186590fa411646fba0caf04c9fb25fcfd33c84b2",
+  "prompts": {},
+  "sessions": {
+    "s_cbbbffe662aefc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "017c2c38-89e6-4c29-ac6e-e7118d60013b",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Haydn Martin <haydnmartin@gmx.com>"
+    }
+  }
+}
