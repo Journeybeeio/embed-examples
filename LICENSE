@@ -1,0 +1,28 @@
+Copyright (c) 2026 Journeybee. All rights reserved.
+
+This repository contains example and reference code (the "Examples") provided to
+help Journeybee customers integrate Journeybee's products — including Journeybee
+lead forms and the Journeybee partner portal — into their own applications.
+
+Grant. Subject to your active agreement with Journeybee and your compliance with
+this license, Journeybee grants you a limited, non-exclusive, non-transferable,
+revocable license to view, copy, modify, and use the Examples solely to build
+and operate an integration with Journeybee's products and services.
+
+Restrictions. You may NOT, in whole or in part: (a) use the Examples to develop,
+train, market, or operate any product or service that competes with Journeybee;
+(b) sell, sublicense, or redistribute the Examples, except as incorporated into
+your own application that integrates with Journeybee's services; or (c) use the
+Examples for any purpose other than the integration described above. No rights
+are granted except as expressly stated here, whether by implication, estoppel,
+or otherwise. Journeybee may revoke this license at any time.
+
+This license covers only the contents of this repository. The `@journeybee/embed`
+SDK it depends on is licensed separately (MIT).
+
+THE EXAMPLES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL JOURNEYBEE BE
+LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE
+EXAMPLES OR THE USE OR OTHER DEALINGS IN THE EXAMPLES.

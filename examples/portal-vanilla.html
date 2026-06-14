@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  Portal embed (SSO token handoff) — plain HTML + the bundled SDK.
+  Serve this over HTTPS from an allowlisted embed domain. Opening it from
+  file:// or http://localhost will not work: the portal session cookie is
+  SameSite=None; Secure and browsers drop it on insecure origins.
+  Your backend mints the token (see backend-mint-token.ts); never mint it here.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Journeybee portal embed — vanilla</title>
+  </head>
+  <body>
+    <h1>Partner portal</h1>
+    <div id="portal"></div>
+
+    <script type="module">
+      import { createPortalEmbed } from "@journeybee/embed";
+
+      // Fetch a short-lived SSO token from YOUR backend, then embed.
+      const token = await fetch("/api/portal-embed-token", {
+        method: "POST",
+      }).then((r) => r.text());
+
+      const embed = createPortalEmbed({
+        target: "#portal",
+        portalHost: "portals.journeybee.io", // or your custom domain
+        company: "YOUR_COMPANY_ID", // public company id — Portal Settings → Embedded Portal
+        token,
+      });
+
+      embed.on("portal:navigate", (msg) => {
+        console.log("portal navigated:", msg.path);
+      });
+
+      // embed.signOut();  // clear the portal session
+      // embed.destroy();  // remove the iframe + listeners
+    </script>
+  </body>
+</html>

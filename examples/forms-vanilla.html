@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Journeybee lead form — plain HTML embed.
+  Drop this on any page. The loader defines window.journeybee, which renders
+  the form into your container element.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Journeybee form — vanilla</title>
+  </head>
+  <body>
+    <div id="jb-form"></div>
+
+    <script src="https://forms.journeybee.io/api/embed"></script>
+    <script>
+      window.journeybee(
+        "init",
+        "YOUR_FORM_UUID",
+        document.getElementById("jb-form"),
+        {
+          companyName: "your-company-slug",
+          prefill: { email: "jane@acme.com" },
+          customization: { theme: { colors: { primary: "#4f46e5" } } },
+          onSuccess: function (data) {
+            console.log("submitted", data);
+          },
+        },
+      );
+    </script>
+  </body>
+</html>
