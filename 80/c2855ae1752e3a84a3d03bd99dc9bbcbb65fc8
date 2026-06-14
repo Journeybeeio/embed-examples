@@ -1,0 +1,28 @@
+components/portal/EmbedSecretWarning.tsx
+  s_cbbbffe662aefc::t_2f8331b89c151f 1-21
+LICENSE
+  s_cbbbffe662aefc::t_fe5612b4e7f7b2 1-21
+components/portal/PortalControls.tsx
+  s_cbbbffe662aefc::t_1feae0716270c7 5
+  s_cbbbffe662aefc::t_2bfcacac06f504 56
+  s_cbbbffe662aefc::t_9624a502906a77 50
+README.md
+  s_cbbbffe662aefc::t_aebc55c3c2f9af 8-11
+  s_cbbbffe662aefc::t_3c5755dde79f6a 232-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "80c2855ae1752e3a84a3d03bd99dc9bbcbb65fc8",
+  "prompts": {},
+  "sessions": {
+    "s_cbbbffe662aefc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "017c2c38-89e6-4c29-ac6e-e7118d60013b",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Haydn Martin <haydnmartin@gmx.com>"
+    }
+  }
+}
