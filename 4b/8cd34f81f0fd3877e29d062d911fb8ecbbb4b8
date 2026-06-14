@@ -1,0 +1,28 @@
+components/portal/PortalPreview.tsx
+  s_cbbbffe662aefc::t_6ef25c02921193 17-19
+  s_cbbbffe662aefc::t_2058a8b4dc9eb8 30-34
+lib/usePortalEmbed.ts
+  s_cbbbffe662aefc::t_5146f1bc0f0ef7 90-92
+  s_cbbbffe662aefc::t_323ec03728822b 99
+examples/portal-react.tsx
+  s_cbbbffe662aefc::t_8ffca4e1c5cdf9 8,22,36
+README.md
+  s_cbbbffe662aefc::t_5bbb53b0023547 151-153
+  s_cbbbffe662aefc::t_34ee44b18cbbb7 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "4b8cd34f81f0fd3877e29d062d911fb8ecbbb4b8",
+  "prompts": {},
+  "sessions": {
+    "s_cbbbffe662aefc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "017c2c38-89e6-4c29-ac6e-e7118d60013b",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Haydn Martin <haydnmartin@gmx.com>"
+    }
+  }
+}
