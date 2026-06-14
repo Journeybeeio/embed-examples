@@ -1,0 +1,23 @@
+components/layout/AppShell.tsx
+  s_cbbbffe662aefc::t_1414f8cea67980 22-29
+  s_cbbbffe662aefc::t_67e03f0af5e07e 1
+pages/examples.tsx
+  s_cbbbffe662aefc::t_58b2ca897a6e1f 76,81-86
+  s_cbbbffe662aefc::t_5c226ac72907d0 18,23-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "67a1715de6b7223290b18f74fc851c1d4898163c",
+  "prompts": {},
+  "sessions": {
+    "s_cbbbffe662aefc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "017c2c38-89e6-4c29-ac6e-e7118d60013b",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Haydn Martin <haydnmartin@gmx.com>"
+    }
+  }
+}
