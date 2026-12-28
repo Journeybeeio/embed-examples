@@ -10,6 +10,9 @@ own website. There are two things you can embed:
   bridge. Your backend mints a short-lived SSO token, so the user is signed in
   with no second login.
 
+There is also a working example of the reverse: a page on **your** site that a
+[Secure Embed](#secure-embed) block shows inside your Journeybee portal.
+
 Each section gives you a controls panel (your own props), a **live preview**, a
 **generated copy-paste snippet**, and a **live event log** so you can see exactly
 what the embed emits.
@@ -154,6 +157,195 @@ See `examples/portal-react.tsx`, `examples/portal-vanilla.html`, and
 
 ---
 
+## Secure Embed
+
+A **Secure Embed** block goes the other way round from the two embeds above: it
+shows a page from **your** website inside a room in your Journeybee partner
+portal. Journeybee adds a short-lived signed token to the link, so your page
+knows which partner is looking and can show only that partner's data.
+
+> **This is not the partner portal embed.** There is no shared secret: you check
+> the token with public keys, and `JOURNEYBEE_EMBED_SECRET` plays no part. The
+> token also doesn't sign anyone in to Journeybee. All it does is tell your page
+> who is looking.
+
+| File | What it is |
+| --- | --- |
+| `examples/secure-embed-backend.ts` | Copy this to your server: the token check |
+| `examples/secure-embed-frontend.ts` | Copy this to your page: sends the token, asks for new ones |
+| `pages/secure-embed.tsx` | A working page that runs both files |
+| `pages/api/secure-embed-data.ts` | The data behind it, checked on every request |
+| `lib/secureEmbedSampleData.ts` | Made-up data, and where your own lookup goes |
+
+### Setup
+
+1. In Journeybee, add a **Secure Embed** block to a room. Set its link to your
+   page, for example `https://app.example.com/secure-embed`, and copy the
+   **Public key address** from the block's settings.
+2. Set these on your server (`.env.local` in this repo). None of them is secret,
+   but they decide who is let in, so never read them from the request.
+
+   | Setting | Value |
+   | --- | --- |
+   | `SECURE_EMBED_PUBLIC_KEYS_URL` | The public key address you copied |
+   | `SECURE_EMBED_ISSUER` | The start of that address, e.g. `https://portals.journeybee.io` |
+   | `SECURE_EMBED_COMPANY_ID` | Your company id: the uuid inside that address |
+   | `SECURE_EMBED_PAGE_ORIGIN` | Your own site, e.g. `https://app.example.com` |
+   | `SECURE_EMBED_FRAME_ORIGINS` | The sites that may show your page in a frame, separated by commas (see below) |
+
+   `SECURE_EMBED_FRAME_ORIGINS` takes exact origins, with no paths and no
+   wildcards. One wrong entry refuses the whole list. Put in it:
+
+   | Entry | Why |
+   | --- | --- |
+   | Where partners open your portal: your custom domain if you have one, otherwise the same as the issuer | Partners see your page here |
+   | The Journeybee app for your region: `https://app.journeybee.io` (EU) or `https://au.app.journeybee.io` (AU) | The block also shows in the room builder. The builder only ever gets preview tokens with no partner in them |
+   | Your own website, only if it embeds the partner portal itself | Browsers check every page around yours, not only the nearest one |
+
+3. Replace `findDataForPartner` with your own lookup. Save the Journeybee partner
+   id on your own account records so you can match the two.
+4. Open the room in the portal as a partner.
+
+The example needs Node 20.19 or newer, because `jose` does.
+
+### What is in the token
+
+The link gets `?jb_token=<token>`. It is a JWT signed with ES256, with the type
+`jb-secure-embed+jwt` and the id of the signing key (`kid`) in its header.
+
+| Claim | Meaning |
+| --- | --- |
+| `iss` | The Journeybee portal address for your region |
+| `aud` | The origin of your page: the only site this token is for |
+| `sub` | The contact's id. Left out of previews |
+| `jti` | A unique id for this token |
+| `iat`, `exp` | When it was made, and when it stops working (2 minutes later) |
+| `purpose` | Always `secure_embed` |
+| `company` | Your company id |
+| `partner` | The partner's id. Can be `null` in a preview |
+| `contact` | The contact's id. `null` in a preview |
+| `preview` | `true` when someone from your own team is looking |
+
+It holds no names or emails.
+
+### What your server must check, and why
+
+**Check `aud` above all.** The signature only proves that Journeybee made the
+token. `aud` proves it was made for *your* site. Without that check, a token made
+for a different site would open yours too. Compare it with your own setting, never
+with the request's `Host` header, because the sender chooses that header.
+
+| Check | What goes wrong without it |
+| --- | --- |
+| Signature, against your public key address | Anyone can write their own token |
+| Algorithm is ES256 and nothing else | A token can pick a weaker check for itself |
+| `aud` is your page's origin | A token for another site works on yours |
+| `iss` is your Journeybee portal address | A token from somewhere else is accepted |
+| `exp` is there and has not passed | An old link keeps working |
+| `typ` and `purpose` | Another kind of token is mistaken for this one |
+| `company` is your company | Another company's partner is let in |
+| `preview` is `false` before showing real data | A preview shows a real partner's data |
+
+Four more rules the example follows:
+
+- **Check on every data request**, not only the first one. The page keeps the
+  token in memory and sends it each time. It uses no cookies, because browsers
+  often block them in embedded pages.
+- **Pick the data by the `partner` in the checked token** and nothing else.
+- **Give the same answer for every bad token**, and log the reason without the
+  token. The first link to your page holds the token, so keep `jb_token` out of
+  your access logs and analytics too.
+- **Let only the sites you listed frame the page**, with
+  `Content-Security-Policy: frame-ancestors <your list>`. Don't send
+  `X-Frame-Options`: it would block the portal as well.
+
+### New tokens
+
+A token lasts 2 minutes. The page asks Journeybee for another by sending
+`{ type: "journeybee:secure-embed:refresh" }` to its parent window, and gets back
+`{ type: "journeybee:secure-embed:token", token }`. The example asks after 75
+seconds, and again whenever your server answers 401. It sends the request once to
+each origin in `SECURE_EMBED_FRAME_ORIGINS`, by name. The browser delivers only the
+one that matches the page around yours and logs a harmless console warning for the
+others. It accepts a reply only from the parent window, on an origin in that list.
+A request that fails gets no reply, so it stops waiting after 5 seconds
+and asks again later.
+
+### When you rotate keys
+
+You change nothing on your side. Rotate in **Settings → Portal Settings → Secure
+Embed Keys**.
+
+- **After you rotate**, new tokens name a key your server hasn't seen, so it
+  fetches the public keys again. It doesn't within 10 seconds of the last
+  successful fetch, so a page opened in that moment may say it isn't available.
+  It tries again by itself about 15 seconds later. If you write your own page, do
+  that in `onToken`.
+- **The old key keeps working** until you remove it. Tokens last 2 minutes, so you
+  can remove it a few minutes after rotating.
+- **After you remove it**, your server refuses it within 5 minutes, when its copy
+  of the keys runs out. If a key may have leaked, restart your server to drop the
+  copy at once.
+
+### Try it locally
+
+The block needs an `https` link, so use the tunnel.
+
+1. **Before you start the tunnel, leave `JOURNEYBEE_EMBED_SECRET` empty** in
+   `.env.local`. The block shows this server's address to every partner who opens
+   the room, and this app also has a demo route, `/api/portal-embed-token`, that
+   signs a portal sign-in for whoever asks. With the secret set, any of them could
+   sign in to your portal as someone else. Do the same whenever other people can
+   reach this app, for example when you deploy it.
+2. Start the tunnel and copy its `https` address. A free one changes each time.
+
+   ```bash
+   pnpm tunnel                 # https://<random>.ngrok-free.app
+   ```
+
+   The script turns off ngrok's local inspector, which would keep the token, the
+   request headers and the partner data. ngrok's dashboard also lists requests. It
+   leaves out those values unless **full capture** is on in your ngrok account, so
+   keep that off.
+3. Set `SECURE_EMBED_PAGE_ORIGIN` to that address, with no path, and start the app:
+
+   ```bash
+   pnpm build && pnpm start    # http://localhost:3000
+   ```
+
+   Don't use `pnpm dev` with real tokens: it writes each full link, token
+   included, to the console and to `.next/trace`.
+4. Set the block's link to `https://<random>.ngrok-free.app/secure-embed`.
+5. Open the room in the portal. As yourself you see the sample data marked
+   **Preview**. As a partner you see "Nothing to show yet", until you put that
+   partner's id in `lib/secureEmbedSampleData.ts`.
+
+`pnpm test:secure-embed` proves the checks with keys it makes itself. It needs no
+Journeybee account.
+
+**If the block stays blank**, the site in your browser's address bar isn't in
+`SECURE_EMBED_FRAME_ORIGINS`, or a setting is missing or wrong. Your server's log
+names a wrong setting. Restart the app after a change.
+
+**If it says "This page isn't available"**, look at your server's log. It gives the
+reason and never the token:
+
+| In the log | What to check |
+| --- | --- |
+| `... is not set`, `... must be ...` | The setting it names |
+| `ERR_JWT_CLAIM_VALIDATION_FAILED: aud` | `SECURE_EMBED_PAGE_ORIGIN` is not the origin of the block's link |
+| `ERR_JWT_CLAIM_VALIDATION_FAILED: iss` | `SECURE_EMBED_ISSUER` is not your region's portal address |
+| `wrong company` | `SECURE_EMBED_COMPANY_ID` |
+| `ERR_JWKS_NO_MATCHING_KEY` | The company id inside the public key address, or a key rotated seconds ago |
+| `keys unavailable`, `ERR_JWKS_TIMEOUT`, `ERR_JOSE_GENERIC` | Your server can't read the public key address |
+| `ERR_JWT_EXPIRED` | Normal now and then. If constant, your server's clock is wrong |
+
+Links in your page can't take over the whole tab (`target="_top"` is blocked).
+Use `target="_blank"` to open a new one. A tab opened from your page keeps the same
+limits as the block, on whatever site it opens.
+
+---
+
 ## Verification runbook
 
 ### Forms (no local stack required)
@@ -182,7 +374,7 @@ CSP error → a blank iframe). Give your host page an HTTPS origin one of two wa
 
 ```bash
 pnpm dev          # the playground on http://localhost:3000
-pnpm tunnel       # = ngrok http 3000  → an https://<random>.ngrok-free.app URL
+pnpm tunnel       # = ngrok http 3000 --inspect=false  → an https://<random>.ngrok-free.app URL
 ```
 
 …or **deploy** the playground (or your own site) to any HTTPS host (Vercel, etc.).
@@ -220,10 +412,12 @@ a replayed `jti`. Blank form → wrong slug, unpublished form, or wrong base URL
 ## Project layout
 
 ```
-pages/            forms, portal, examples playgrounds + the SSO token API route
+pages/            forms, portal, examples playgrounds + the SSO token API route,
+                  and the Secure Embed page + its data API route
 components/        layout, primitives (Button/Card/CodeBlock/…), playground, forms, portal
 lib/              env, hooks (useFormEmbed, usePortalEmbed, useFormsScript), snippet builders
 examples/          standalone copy-paste reference files (rendered on /examples)
+tests/             the Secure Embed token checks
 ```
 
 ## SDK dependency
@@ -239,4 +433,5 @@ pnpm dev         # dev server on :3000
 pnpm build       # production build
 pnpm typecheck   # tsc --noEmit
 pnpm lint        # next lint
+pnpm test:secure-embed   # the Secure Embed token checks
 ```
