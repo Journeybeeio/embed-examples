@@ -1,0 +1,59 @@
+.env.example
+  s_ede6c60b2c9a11::t_01a92e26acabef 17,23-45,51-54
+README.md
+  s_9ff0184704c9e4::t_126731c367cd97 13-15,160-348,377,415-416,420,436
+examples/secure-embed-backend.ts
+  s_ede6c60b2c9a11::t_8bbd88fb7c1492 1-211
+examples/secure-embed-frontend.ts
+  s_ede6c60b2c9a11::t_ded6f5a15277af 1-154
+lib/secureEmbed.ts
+  s_ede6c60b2c9a11::t_4b4ac3b278a510 1-39
+lib/secureEmbedSampleData.ts
+  s_ede6c60b2c9a11::t_cb672d2f6ccf78 1-52
+package.json
+  s_ede6c60b2c9a11::t_86cace6180e3c8 8,12,16-17,23
+pages/api/secure-embed-data.ts
+  s_ede6c60b2c9a11::t_944f9a208d9df1 1-38
+pages/examples.tsx
+  s_ede6c60b2c9a11::t_5d598b31075c79 63-78
+pages/secure-embed.tsx
+  s_ede6c60b2c9a11::t_ca88afd8222b13 1-142
+pnpm-lock.yaml
+  s_4cbc8ed171d2e2::t_f152eaa2df5e4b 17-19,2317-2320
+tests/secureEmbed.test.ts
+  s_ede6c60b2c9a11::t_3f4134e3f00a83 1-305
+tsconfig.secure-embed-test.json
+  s_ede6c60b2c9a11::t_6b18799b562442 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ee4606b9ec64b785bd7376899763aa70b5200cc",
+  "prompts": {},
+  "sessions": {
+    "s_4cbc8ed171d2e2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "940da54b-0d5f-4cc8-ac06-cd7bc6c5f3ae",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Haydn Martin <69591006+hmar13@users.noreply.github.com>"
+    },
+    "s_9ff0184704c9e4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27ea1-2a72-7802-84e1-c7f7ff462e51",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Haydn Martin <69591006+hmar13@users.noreply.github.com>"
+    },
+    "s_ede6c60b2c9a11": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1d548fd-bfb9-464f-a8f9-042994e60fed",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Haydn Martin <69591006+hmar13@users.noreply.github.com>"
+    }
+  }
+}
