@@ -60,6 +60,22 @@ const FILES: Omit<Example, "code">[] = [
     description:
       "Backend ONLY: mint the short-lived SSO token (iss = aud = your public company id, exp ≤ 120s, single-use jti). The signing secret never touches the browser.",
   },
+  {
+    id: "secure-embed-backend",
+    label: "Secure Embed · Backend",
+    file: "secure-embed-backend.ts",
+    lang: "ts",
+    description:
+      "Backend ONLY: check the token a Secure Embed room block adds to your page's link, using Journeybee's public keys. Show nothing until it passes. There is no shared secret.",
+  },
+  {
+    id: "secure-embed-frontend",
+    label: "Secure Embed · Page",
+    file: "secure-embed-frontend.ts",
+    lang: "ts",
+    description:
+      "The browser side of your Secure Embed page: keep the token in memory, send it with each data request, and ask the portal for a new one before it runs out.",
+  },
 ];
 
 export default function ExamplesPage({ examples }: { examples: Example[] }) {
