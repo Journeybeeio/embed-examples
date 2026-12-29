@@ -1,0 +1,25 @@
+README.md
+  s_ede6c60b2c9a11::t_f517a90e794b68 209
+examples/secure-embed-backend.ts
+  s_ede6c60b2c9a11::t_2287eec506d88c 10
+package.json
+  s_ede6c60b2c9a11::t_869f88d60dae6a 8
+pages/secure-embed.tsx
+  s_ede6c60b2c9a11::t_f2fa50eb98e58d 34,38,46-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6730d7adb598191f794017bb9b37ac4810aff69d",
+  "prompts": {},
+  "sessions": {
+    "s_ede6c60b2c9a11": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d1d548fd-bfb9-464f-a8f9-042994e60fed",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Haydn Martin <69591006+hmar13@users.noreply.github.com>"
+    }
+  }
+}
