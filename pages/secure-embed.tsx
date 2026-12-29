@@ -31,9 +31,11 @@ export default function SecureEmbedPage({ frameOrigins }: Props) {
   // development, and the link only holds the token the first time.
   const firstTokenRef = useRef<string | null>();
   const isUnavailableRef = useRef(false);
+  const latestLoadRef = useRef(0);
 
   const load = useCallback(async () => {
     const session = sessionRef.current;
+    const loadId = ++latestLoadRef.current;
     let next: View = { status: "unavailable" };
     try {
       const response = await session?.fetch("/api/secure-embed-data");
@@ -41,7 +43,8 @@ export default function SecureEmbedPage({ frameOrigins }: Props) {
     } catch {
       // Network error: same neutral message.
     }
-    if (sessionRef.current !== session) return;
+    // Only the latest load decides what shows, so a slow failure can't replace it.
+    if (sessionRef.current !== session || latestLoadRef.current !== loadId) return;
     isUnavailableRef.current = next.status === "unavailable";
     setView(next);
   }, []);

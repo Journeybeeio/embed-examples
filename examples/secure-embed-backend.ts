@@ -7,7 +7,7 @@
 // There is no secret here. Journeybee signs with a private key it never shares,
 // and you check with the public keys at your "Public key address".
 //
-// Needs `jose` 6 and Node 20.19 or newer.
+// Needs `jose` 6 and Node 20.19 or newer (on Node 22, 22.12 or newer).
 
 import { createRemoteJWKSet, customFetch, errors, jwtVerify } from "jose";
 

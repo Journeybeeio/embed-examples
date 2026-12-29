@@ -206,7 +206,7 @@ knows which partner is looking and can show only that partner's data.
    id on your own account records so you can match the two.
 4. Open the room in the portal as a partner.
 
-The example needs Node 20.19 or newer, because `jose` does.
+The example needs Node 20.19 or newer (on Node 22, 22.12 or newer) to load `jose`.
 
 ### What is in the token
 

@@ -5,7 +5,7 @@
   "description": "Live playground + copy-paste examples for embedding Journeybee lead forms and the partner portal.",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
-    "node": ">=20.19"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "dev": "next dev",
